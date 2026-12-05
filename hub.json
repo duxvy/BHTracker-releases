@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-27T00:39:20.0856634+00:00",
+  "updated": "2026-12-05T17:17:48.0255797+00:00",
   "news": [
     {
       "id": "1849827110424333",
@@ -862,8 +862,8 @@
         "name": "World Championship 2026",
         "start": "2026-11-13",
         "end": "2026-11-15",
-        "winner": "BalloonBoy & Shira & Monihalla",
-        "runnerUp": "Godly & Mounir & BalloonBoy",
+        "winner": "BalloonBoy & TBD",
+        "runnerUp": "Godly & TBD",
         "url": "https://liquipedia.net/brawlhalla/World_Championship/2026"
       }
     ],
@@ -1001,5 +1001,5 @@
       "zone": "America/New_York"
     }
   ],
-  "checked": "2026-12-05T08:00:06.0068614+00:00"
+  "checked": "2026-12-05T17:17:48.0255797+00:00"
 }
