@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-06T13:40:13.8325718+00:00",
+  "updated": "2026-12-09T01:55:51.2600274+00:00",
   "news": [
+    {
+      "id": "1851095567592610",
+      "title": "Brawlhalla x My Hero Academia Crossover Event – Patch 11.02",
+      "date": "2026-12-08T18:36:01+00:00",
+      "summary": "My Hero Academia Crossover crossover · 25 balance changes · 3 bug fixes",
+      "url": "https://store.steampowered.com/news/app/291550/view/1851095567592610",
+      "categories": [
+        "patch",
+        "event",
+        "crossover"
+      ]
+    },
     {
       "id": "1849827110424333",
       "title": "New Legend: Morgwyn & In-Game Tournaments Phase 1 - Patch 11.01",
@@ -114,19 +126,250 @@
       "categories": [
         "esports"
       ]
-    },
-    {
-      "id": "1844751498227589",
-      "title": "Earn Free Items During the Autumn Championship Doubles Weekend",
-      "date": "2026-09-26T16:54:04+00:00",
-      "summary": "",
-      "url": "https://store.steampowered.com/news/app/291550/view/1844751498227589",
-      "categories": [
-        "esports"
-      ]
     }
   ],
   "patches": [
+    {
+      "name": "Patch 11.02",
+      "title": "Brawlhalla x My Hero Academia Crossover Event – Patch 11.02",
+      "date": "2026-12-08T18:36:01+00:00",
+      "url": "https://store.steampowered.com/news/app/291550/view/1851095567592610",
+      "subjects": [
+        {
+          "name": "Axe",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Neutral Light",
+              "fact": "damage 17 → 18",
+              "dir": 1
+            },
+            {
+              "move": "Neutral Air",
+              "fact": "damage 16 → 17",
+              "dir": 1
+            },
+            {
+              "move": "Side Air",
+              "fact": "time to hit 18 → 16",
+              "dir": 1
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Battle Boots",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Neutral Light",
+              "fact": "damage 13 → 15",
+              "dir": 1
+            },
+            {
+              "move": "Down Light",
+              "fact": "stun (active input) 23 → 24",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Blasters",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Side Light",
+              "fact": "recovery (on miss) 12/9 → 15/9",
+              "dir": -1
+            },
+            {
+              "move": "Neutral Air",
+              "fact": "recovery (on miss) 3/14 → 6/14",
+              "dir": -1
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Bow",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Neutral Air",
+              "fact": "force 65/33 → 68/35",
+              "dir": 0
+            },
+            {
+              "move": "Recovery",
+              "fact": "force 69/46 → 69/47",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Cannon",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Down Light",
+              "fact": "recovery (on miss) 9/12 → 14/12",
+              "dir": -1
+            },
+            {
+              "move": "Side Light",
+              "fact": "recovery (on miss) 12/12 → 15/12",
+              "dir": -1
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Gauntlets",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Neutral Air",
+              "fact": "recovery (on miss) 7/20 → 12/20",
+              "dir": -1
+            },
+            {
+              "move": "Neutral Air",
+              "dir": 0
+            },
+            {
+              "move": "Side Air",
+              "fact": "recovery (on miss) 10/21 → 12/21",
+              "dir": -1
+            },
+            {
+              "move": "Side Air",
+              "fact": "damage 15 → 14",
+              "dir": -1
+            },
+            {
+              "move": "Side Air",
+              "fact": "force 53/35 → 53/33",
+              "dir": 0
+            },
+            {
+              "move": "Side Air",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Hammer",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Side Air",
+              "fact": "damage 18-17 → 19-18",
+              "dir": 1
+            },
+            {
+              "move": "Side Air",
+              "fact": "recovery (on miss) 6/21 → 4/21",
+              "dir": 1
+            },
+            {
+              "move": "Down Air",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Katars",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Katar Down Air",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Rocket Lance",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Side Light",
+              "fact": "time to hit 12 → 11",
+              "dir": 1
+            },
+            {
+              "move": "Neutral Air",
+              "dir": 0
+            },
+            {
+              "move": "Side Air",
+              "fact": "force 55/41 → 60/41",
+              "dir": 0
+            },
+            {
+              "move": "Down Air",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Scythe",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Side Light",
+              "fact": "damage (active input) 13 → 14",
+              "dir": 1
+            },
+            {
+              "move": "Side Light",
+              "fact": "damage (normal) 11 → 12",
+              "dir": 1
+            },
+            {
+              "move": "Down Light",
+              "fact": "damage (active input) 14 → 15",
+              "dir": 1
+            },
+            {
+              "move": "Down Light",
+              "fact": "damage (normal) 13 → 14",
+              "dir": 1
+            }
+          ],
+          "others": 0
+        },
+        {
+          "name": "Spear",
+          "kind": "weapon",
+          "changes": [
+            {
+              "move": "Down Light",
+              "fact": "force 48/0 → 48/1",
+              "dir": 0
+            },
+            {
+              "move": "Down Light",
+              "dir": 0
+            },
+            {
+              "move": "Neutral Air",
+              "dir": 0
+            },
+            {
+              "move": "Side Air",
+              "dir": 0
+            }
+          ],
+          "others": 0
+        }
+      ]
+    },
     {
       "name": "Patch 11.00",
       "title": "Ascended Teros & 11th Anniversary Event – Patch 11.00",
@@ -685,174 +928,6 @@
           "others": 0
         }
       ]
-    },
-    {
-      "name": "Patch 10.08",
-      "title": "New Legend: Aurus, Battle Pass Classic 8, & Heatwave - Patch 10.08",
-      "date": "2026-06-16T17:46:06+00:00",
-      "url": "https://store.steampowered.com/news/app/291550/view/1835236783575143",
-      "subjects": [
-        {
-          "name": "Ezio",
-          "kind": "legend",
-          "changes": [
-            {
-              "move": "Side Sword",
-              "fact": "force 50/52 → 55/54",
-              "dir": 0
-            },
-            {
-              "move": "Down Sword",
-              "fact": "damage 16 → 21",
-              "dir": 1
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Bow",
-          "kind": "weapon",
-          "changes": [
-            {
-              "move": "Neutral Light",
-              "fact": "recovery (on miss) 8/20 → 10/20",
-              "dir": -1
-            },
-            {
-              "move": "Side Light",
-              "fact": "recovery (on miss) 9/19 → 11/19",
-              "dir": -1
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Chakram",
-          "kind": "weapon",
-          "changes": [
-            {
-              "move": "Fused Side Light",
-              "dir": 0
-            },
-            {
-              "move": "Split Side Light",
-              "fact": "recovery (on miss) 10/17 → 9/13",
-              "dir": 1
-            },
-            {
-              "move": "Split Down Light",
-              "fact": "force 55/38 → 55/42",
-              "dir": 0
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Hammer",
-          "kind": "weapon",
-          "changes": [
-            {
-              "move": "Side Light",
-              "fact": "damage 18-16 → 16",
-              "dir": -1
-            },
-            {
-              "move": "Side Light",
-              "dir": 0
-            },
-            {
-              "move": "Side Air",
-              "fact": "damage 20-18 → 18-17",
-              "dir": -1
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Katars",
-          "kind": "weapon",
-          "changes": [
-            {
-              "move": "Side Light",
-              "dir": 0
-            },
-            {
-              "move": "Recovery",
-              "fact": "force 72/50 → 68/48",
-              "dir": 0
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Orb",
-          "kind": "weapon",
-          "changes": [
-            {
-              "move": "Side Air",
-              "fact": "force 50/39 → 53/41",
-              "dir": 0
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Cassidy",
-          "kind": "legend",
-          "changes": [
-            {
-              "move": "Neutral Hammer",
-              "fact": "min charge 5 → 9",
-              "dir": -1
-            },
-            {
-              "move": "Neutral Hammer",
-              "fact": "force 80/55 → 75/51",
-              "dir": 0
-            },
-            {
-              "move": "Side Hammer",
-              "fact": "force (uncharged) 75/51 → 75/49",
-              "dir": 0
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Loki",
-          "kind": "legend",
-          "changes": [
-            {
-              "move": "Neutral Scythe",
-              "fact": "force (up input) 65/53 → 65/55",
-              "dir": 0
-            },
-            {
-              "move": "Side Katars",
-              "fact": "force 50/45-42 → 53/47-42",
-              "dir": 0
-            },
-            {
-              "move": "Down Katars",
-              "fact": "damage 22 → 25",
-              "dir": 1
-            }
-          ],
-          "others": 0
-        },
-        {
-          "name": "Red Raptor",
-          "kind": "legend",
-          "changes": [
-            {
-              "move": "Side Battle Boots",
-              "fact": "force 50/50 → 55/53",
-              "dir": 0
-            }
-          ],
-          "others": 0
-        }
-      ]
     }
   ],
   "esports": {
@@ -869,7 +944,15 @@
     ],
     "credit": "Results: data from Liquipedia (https://liquipedia.net/brawlhalla/), CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)"
   },
-  "countdowns": [],
+  "countdowns": [
+    {
+      "name": "Battle Pass Classic 9",
+      "kind": "battle-pass",
+      "start": "2026-12-16",
+      "url": "https://store.steampowered.com/news/app/291550/view/1851095567592610",
+      "source": "steam"
+    }
+  ],
   "history": {
     "version": 1,
     "patchesSince": 2016,
@@ -877,9 +960,9 @@
       {
         "year": 2026,
         "file": "history/2026.json",
-        "posts": 60,
-        "patches": 7,
-        "sha": "99f1a79f2e2dcf06"
+        "posts": 61,
+        "patches": 8,
+        "sha": "54165ee118b18e79"
       },
       {
         "year": 2025,
@@ -969,15 +1052,6 @@
   },
   "estimates": [
     {
-      "name": "Battle Pass Season 14",
-      "kind": "battle-pass",
-      "start": "2026-09-16",
-      "end": "2026-12-16",
-      "seasons": 6,
-      "shortest": 91,
-      "longest": 105
-    },
-    {
       "name": "Ranked Season 42",
       "kind": "season",
       "start": "2026-09-23",
@@ -1001,5 +1075,5 @@
       "zone": "America/New_York"
     }
   ],
-  "checked": "2026-12-08T15:39:34.3141618+00:00"
+  "checked": "2026-12-09T01:55:51.2600274+00:00"
 }
