@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09T01:55:51.2600274+00:00",
+  "updated": "2026-12-16T09:14:09.0742519+00:00",
   "news": [
     {
       "id": "1851095567592610",
@@ -1052,6 +1052,15 @@
   },
   "estimates": [
     {
+      "name": "Battle Pass Classic 9",
+      "kind": "battle-pass",
+      "start": "2026-12-16",
+      "end": "2027-03-17",
+      "seasons": 6,
+      "shortest": 91,
+      "longest": 105
+    },
+    {
       "name": "Ranked Season 42",
       "kind": "season",
       "start": "2026-09-23",
@@ -1075,5 +1084,5 @@
       "zone": "America/New_York"
     }
   ],
-  "checked": "2026-12-15T19:38:38.1277847+00:00"
+  "checked": "2026-12-16T09:14:09.0742519+00:00"
 }
