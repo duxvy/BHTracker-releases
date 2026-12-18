@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T06:05:08.2222039+00:00",
+  "updated": "2026-12-18T05:35:29.5869827+00:00",
   "news": [
     {
       "id": "1851095567592610",
@@ -944,15 +944,7 @@
     ],
     "credit": "Results: data from Liquipedia (https://liquipedia.net/brawlhalla/), CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)"
   },
-  "countdowns": [
-    {
-      "name": "Battle Pass Classic 9",
-      "kind": "battle-pass",
-      "start": "2026-12-16",
-      "url": "https://store.steampowered.com/news/app/291550/view/1851095567592610",
-      "source": "steam"
-    }
-  ],
+  "countdowns": [],
   "history": {
     "version": 1,
     "patchesSince": 2016,
@@ -1075,5 +1067,5 @@
       "zone": "America/New_York"
     }
   ],
-  "checked": "2026-12-17T20:38:13.177772+00:00"
+  "checked": "2026-12-18T05:35:29.5869827+00:00"
 }
