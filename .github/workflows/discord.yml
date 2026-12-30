@@ -53,7 +53,7 @@ jobs:
             | { ids, date, patch: ($title | test("Patch\\s+\\d+\\.\\d+") and (test("Preview"; "i") | not)),
                 body: { content: (["# \($title)", $text, (if $image then "<\($url)>" else $url end)] | map(select(. != "")) | join("\n")),
                         embeds: [$image | select(.) | {image: {url: "https://clan.akamai.steamstatic.com/images\(.path)"}}],
-                        avatar_url: "https://raw.githubusercontent.com/duxvy/BHTracker-releases/main/hub/assets/brawlhalla-logo.png",
+                        avatar_url: "https://raw.githubusercontent.com/duxvy/BHTracker-releases/main/assets/brand/bhtracker-logo-256.png",
                         allowed_mentions: {parse: []} } }' \
             "$RUNNER_TEMP/steam.json" > "$RUNNER_TEMP/messages.jsonl"
 

@@ -1,0 +1,58 @@
+# Each new BHTracker release in the Discord's announcements (hub/README.md): the notes, cut to 1800 characters, the
+# download link and a ping for the Update Pings role only. Secret: DISCORD_WEBHOOK_ANNOUNCE.
+# GitHub runs this from the release's own tag, so the tag has to be on a commit that has this file (release.ps1 does it).
+name: Discord release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release, like v2.15.4 (empty for the latest)
+      dry_run:
+        description: Only print the message (untick to really post it, ping included)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Post the release
+        shell: bash   # with pipefail
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          UPDATE_PINGS: '1587698870610297027'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # release.ps1 publishes first, then adds the installer and the final notes
+          if [ "$GITHUB_EVENT_NAME" = release ]; then sleep 60; fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/${TAG:+tags/}${TAG:-latest}" > "$RUNNER_TEMP/release.json"
+
+          # the notes without the logo and the install footer, each paragraph on one line (Discord keeps every line break)
+          jq --arg role "$UPDATE_PINGS" '
+            def unwrap: reduce split("\n")[] as $line ([];
+              if length > 0 and (.[-1] | test("\\S") and (test("^#") | not)) and ($line | test("^\\s*([-*+] |#|>|\\d+\\. |$)") | not)
+              then .[-1] += " " + ($line | sub("^\\s+"; "")) else . + [$line] end) | join("\n");
+            def cut($n; $end): if length > $n then (.[:$n - ($end | length)] | sub("\\s+\\S*$"; "")) + $end else . end;
+            (.body // "" | gsub("\r"; "") | gsub("<img[^>]*>"; "") | split("\n---\n**Install:**")[0] | unwrap
+              | sub("^\\s+"; "") | sub("\\s+$"; "") | cut(1800; " …full notes on GitHub")) as $notes
+            | { content: (["# 🚀 BHTracker \(.tag_name) is out", $notes,
+                           "⬇️ https://github.com/duxvy/BHTracker-releases/releases/latest", "<@&\($role)>"] | map(select(. != "")) | join("\n")),
+                avatar_url: "https://raw.githubusercontent.com/duxvy/BHTracker-releases/main/assets/brand/bhtracker-logo-256.png",
+                allowed_mentions: {parse: [], roles: [$role]} }' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/message.json"
+
+          if [ "$DRY_RUN" = true ]; then
+            jq -r '"--- to announcements, \(.content | length) characters", (del(.content) | tojson), .content' "$RUNNER_TEMP/message.json"
+            exit 0
+          fi
+          if [ -z "$HOOK" ]; then echo "::error::DISCORD_WEBHOOK_ANNOUNCE isn't set"; exit 1; fi
+          curl -fsS --retry 3 -o /dev/null -H 'Content-Type: application/json' --data-binary "@$RUNNER_TEMP/message.json" "$HOOK?wait=true"
+          echo "Posted"
