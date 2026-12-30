@@ -1,0 +1,95 @@
+# Brawlhalla's news and patch notes in BHTracker's Discord (hub/README.md): every 30 minutes, posts each new official
+# Steam post once - a title with "Patch 11.02" goes to the patch notes channel, the rest to news. The ids of what's been
+# posted are in hub/discord-posted.txt; the first run only fills it. Secrets: DISCORD_WEBHOOK_BHNEWS, DISCORD_WEBHOOK_BHPATCH.
+name: Discord news
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # hub.yml's monthly job keeps this schedule switched on
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print the messages for the newest 5 posts (sends and saves nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # save hub/discord-posted.txt
+
+concurrency:
+  group: discord-news
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post what's new
+        shell: bash   # with pipefail
+        env:
+          NEWS_HOOK: ${{ secrets.DISCORD_WEBHOOK_BHNEWS }}
+          PATCH_HOOK: ${{ secrets.DISCORD_WEBHOOK_BHPATCH }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          POSTED: hub/discord-posted.txt
+        run: |
+          curl -fsS --retry 3 --compressed -o "$RUNNER_TEMP/steam.json" \
+            'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=291550&count=20&maxlength=0&format=json&feeds=steam_community_announcements'
+
+          # one line per post, oldest first; the same headline twice in a day is one post with both ids
+          jq -c '
+            def plain: gsub("\\[img[^\\]]*\\][^\\[]*\\[/img\\]"; " ") | gsub("\\\\\\["; "(") | gsub("\\[[^\\]]*\\]"; " ")
+              | gsub("&lt;"; "<") | gsub("&gt;"; ">") | gsub("&quot;"; "\"") | gsub("&#0?39;"; "\u0027") | gsub("&amp;"; "&")
+              | gsub("\\s+"; " ") | gsub(" (?<mark>[.,!?;:])"; .mark) | sub("^ "; "") | sub(" $"; "");
+            def cut($n): if length > $n then .[:$n - 1] | sub("\\s+\\S*$"; "") + "…" else . end;
+            [.appnews.newsitems[] | select(.feedname == "steam_community_announcements") | .title |= plain]
+            | group_by([.title, (.date / 86400 | floor)]) | map((map(.gid)) as $ids | min_by(.date) + {ids: $ids}) | sort_by(.date)[]
+            | .title as $title
+            | "https://store.steampowered.com/news/app/291550/view/\(.gid)" as $url
+            | ([.contents | capture("(?:\\{STEAM_CLAN_IMAGE\\}|steamstatic\\.com/images)(?<path>/[0-9]+/[0-9a-f]+\\.(?:png|jpe?g|gif))")] | first) as $image
+            | (.contents | plain | ltrimstr($title) | sub("^ "; "") | cut(300)) as $text
+            | { ids, date, patch: ($title | test("Patch\\s+\\d+\\.\\d+") and (test("Preview"; "i") | not)),
+                body: { content: (["# \($title)", $text, (if $image then "<\($url)>" else $url end)] | map(select(. != "")) | join("\n")),
+                        embeds: [$image | select(.) | {image: {url: "https://clan.akamai.steamstatic.com/images\(.path)"}}],
+                        allowed_mentions: {parse: []} } }' \
+            "$RUNNER_TEMP/steam.json" > "$RUNNER_TEMP/messages.jsonl"
+
+          if [ "$DRY_RUN" = true ]; then
+            tail -n 5 "$RUNNER_TEMP/messages.jsonl" | jq -r '"--- to \(if .patch then "bh-patch-notes" else "bh-news" end), \(.date | todate)", (.body | tojson), .body.content'
+            exit 0
+          fi
+
+          if [ ! -f "$POSTED" ]; then
+            jq -r '.ids[]' "$RUNNER_TEMP/messages.jsonl" > "$POSTED"
+            echo "First run: $(wc -l < "$POSTED") posts saved as already posted, nothing sent"
+            exit 0
+          fi
+
+          failed=0
+          week_ago=$(( $(date +%s) - 7 * 86400 ))   # an old post back in the feed isn't news
+          while IFS= read -r message; do
+            ids=$(jq -r '.ids[]' <<< "$message")
+            if grep -qxF -e "$ids" "$POSTED" || [ "$(jq .date <<< "$message")" -lt "$week_ago" ]; then continue; fi
+            if [ "$(jq .patch <<< "$message")" = true ]; then hook=$PATCH_HOOK name=DISCORD_WEBHOOK_BHPATCH; else hook=$NEWS_HOOK name=DISCORD_WEBHOOK_BHNEWS; fi
+            if [ -z "$hook" ]; then echo "::warning::$name isn't set: post ${ids%%$'\n'*} waits"; continue; fi
+            if jq -c .body <<< "$message" | curl -fsS --retry 3 -o /dev/null -H 'Content-Type: application/json' --data-binary @- "$hook?wait=true"; then
+              echo "$ids" >> "$POSTED"
+              echo "Posted ${ids%%$'\n'*}"
+            else
+              echo "::error::Discord refused post ${ids%%$'\n'*} ($name): the next run tries again"
+              failed=1
+            fi
+          done < "$RUNNER_TEMP/messages.jsonl"
+          exit $failed
+
+      - name: Save what was posted
+        if: ${{ !cancelled() && !inputs.dry_run }}   # also after a failure: what did go out is never sent twice
+        run: |
+          [ -f hub/discord-posted.txt ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hub/discord-posted.txt
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -q -m "Discord: posted"
+          git push origin HEAD:main || { git pull -q --rebase origin main && git push origin HEAD:main; }

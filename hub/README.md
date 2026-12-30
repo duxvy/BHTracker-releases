@@ -13,7 +13,14 @@ app update.
   no activity for 60 days.
 - The history is made from every official post once (Steam's news API paged back to 2014, a second between pages), and
   again whenever the collector's rules change (`History.Version`). After that, each run puts the newest posts in.
-- No secrets. The job uses its own token, for this repo only.
+- No secrets in the Hub's own workflow: it uses its job's token, for this repo only.
+
+- `.github/workflows/discord.yml` posts new official Steam posts in BHTracker's Discord, looking every 30 minutes (GitHub
+  may run it later). A title with a patch number goes to the patch notes channel, the rest to news: the headline, at most
+  300 characters of the post's opening, the link and Steam's own picture by its address. No pings. Each post goes out
+  once: `hub/discord-posted.txt` on `main` holds the ids (never the text), the first run only fills it, and nothing over
+  a week old is sent. Its two secrets are the channels' webhooks, `DISCORD_WEBHOOK_BHNEWS` and `DISCORD_WEBHOOK_BHPATCH`;
+  while one is missing, its posts wait. Run by hand, it only prints the newest 5 messages unless `dry_run` is off.
 
 ## Where the content comes from
 - **News and patch notes:** Brawlhalla's official posts on Steam (the public news API, app 291550; only Blue Mammoth's own
@@ -45,7 +52,8 @@ app update.
   "New legend: Qinghua & Baobao · Back to School event · 28 balance changes · 5 bug fixes".
 - A balance change becomes a fact in a fixed format, like "Side Light: damage 12 → 14". ↑ or ↓ is shown only when the
   direction is certain. A change that isn't a clean fact names its legend or weapon and its move ("changed").
-- Nothing is ever given to AI. Every item links to the full post. No images, logos or art.
+- Nothing is ever given to AI. Every item links to the full post. No images, logos or art. (Only the Discord posts above quote a post's
+  opening; the quote is never saved here.)
 
 ## Running it locally
 ```
