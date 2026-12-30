@@ -1,6 +1,7 @@
 # Brawlhalla's news and patch notes in BHTracker's Discord (hub/README.md): every 30 minutes, posts each new official
 # Steam post once - a title with "Patch 11.02" goes to the patch notes channel, the rest to news. The ids of what's been
-# posted are in hub/discord-posted.txt; the first run only fills it. Secrets: DISCORD_WEBHOOK_BHNEWS, DISCORD_WEBHOOK_BHPATCH.
+# posted are in hub/discord-posted.txt; the first run sends the newest 3 news and 2 patch notes and saves the rest as posted.
+# Secrets: DISCORD_WEBHOOK_BHNEWS, DISCORD_WEBHOOK_BHPATCH.
 name: Discord news
 
 on:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Only print the messages for the newest 5 posts (sends and saves nothing)
+        description: Only print the newest 3 news and 2 patch notes, as the first run sends them (sends and saves nothing)
         type: boolean
         default: true
 
@@ -55,22 +56,27 @@ jobs:
                         allowed_mentions: {parse: []} } }' \
             "$RUNNER_TEMP/steam.json" > "$RUNNER_TEMP/messages.jsonl"
 
+          # what the first run sends
+          jq -c -s '(map(select(.patch | not))[-3:] + map(select(.patch))[-2:]) | sort_by(.date)[]' "$RUNNER_TEMP/messages.jsonl" > "$RUNNER_TEMP/first.jsonl"
+
           if [ "$DRY_RUN" = true ]; then
-            tail -n 5 "$RUNNER_TEMP/messages.jsonl" | jq -r '"--- to \(if .patch then "bh-patch-notes" else "bh-news" end), \(.date | todate)", (.body | tojson), .body.content'
+            jq -r '"--- to \(if .patch then "bh-patch-notes" else "bh-news" end), \(.date | todate)", (.body | tojson), .body.content' "$RUNNER_TEMP/first.jsonl"
             exit 0
           fi
 
           if [ ! -f "$POSTED" ]; then
-            jq -r '.ids[]' "$RUNNER_TEMP/messages.jsonl" > "$POSTED"
-            echo "First run: $(wc -l < "$POSTED") posts saved as already posted, nothing sent"
-            exit 0
+            jq -rn --slurpfile all "$RUNNER_TEMP/messages.jsonl" --slurpfile first "$RUNNER_TEMP/first.jsonl" '($all - $first)[].ids[]' > "$POSTED"
+            echo "First run: $(wc -l < "$POSTED") older posts saved as already posted"
           fi
 
           failed=0
-          week_ago=$(( $(date +%s) - 7 * 86400 ))   # an old post back in the feed isn't news
+          # an old post back in the feed isn't news: over a week old, and from before the first one saved (ids grow with time)
+          week_ago=$(( $(date +%s) - 7 * 86400 ))
+          read -r oldest < "$POSTED" || oldest=0
           while IFS= read -r message; do
             ids=$(jq -r '.ids[]' <<< "$message")
-            if grep -qxF -e "$ids" "$POSTED" || [ "$(jq .date <<< "$message")" -lt "$week_ago" ]; then continue; fi
+            if grep -qxF -e "$ids" "$POSTED"; then continue; fi
+            if [ "$(jq .date <<< "$message")" -lt "$week_ago" ] && [ "${ids%%$'\n'*}" -lt "$oldest" ]; then continue; fi
             if [ "$(jq .patch <<< "$message")" = true ]; then hook=$PATCH_HOOK name=DISCORD_WEBHOOK_BHPATCH; else hook=$NEWS_HOOK name=DISCORD_WEBHOOK_BHNEWS; fi
             if [ -z "$hook" ]; then echo "::warning::$name isn't set: post ${ids%%$'\n'*} waits"; continue; fi
             if jq -c .body <<< "$message" | curl -fsS --retry 3 -o /dev/null -H 'Content-Type: application/json' --data-binary @- "$hook?wait=true"; then
