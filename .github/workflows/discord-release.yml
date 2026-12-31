@@ -1,19 +1,16 @@
-# Each new BHTracker release in the Discord's announcements (hub/README.md): the notes, cut to 1800 characters, the
-# download link and a ping for the Update Pings role only. Secret: DISCORD_WEBHOOK_ANNOUNCE.
-# GitHub runs this from the release's own tag, so the tag has to be on a commit that has this file (release.ps1 does it).
+# A BHTracker release in the Discord's announcements (hub/README.md): the notes, cut to 1800 characters, the download link
+# and a ping for the Update Pings role only. Secret: DISCORD_WEBHOOK_ANNOUNCE.
+# Run by hand only, never by a release: it prints the message and a code made from that exact text, and posts only when it
+# is run again with that code. If the text changes in between, the code doesn't fit and nothing is posted.
 name: Discord release
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  workflow_dispatch:   # nothing else: release.ps1 refuses to publish while this has another trigger
     inputs:
       tag:
         description: The release, like v2.15.4 (empty for the latest)
-      dry_run:
-        description: Only print the message (untick to really post it, ping included)
-        type: boolean
-        default: true
+      approved:
+        description: The code printed with the message, once its text is approved, to post it with its ping (empty only prints)
 
 permissions:
   contents: read
@@ -27,13 +24,11 @@ jobs:
         shell: bash   # with pipefail
         env:
           HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
-          TAG: ${{ github.event.release.tag_name || inputs.tag }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          TAG: ${{ inputs.tag }}
+          APPROVED: ${{ inputs.approved }}
           UPDATE_PINGS: '1587698870610297027'
           GH_TOKEN: ${{ github.token }}
         run: |
-          # release.ps1 publishes first, then adds the installer and the final notes
-          if [ "$GITHUB_EVENT_NAME" = release ]; then sleep 60; fi
           gh api "repos/$GITHUB_REPOSITORY/releases/${TAG:+tags/}${TAG:-latest}" > "$RUNNER_TEMP/release.json"
 
           # the notes without the logo and the install footer, each paragraph on one line (Discord keeps every line break)
@@ -49,10 +44,11 @@ jobs:
                 avatar_url: "https://raw.githubusercontent.com/duxvy/BHTracker-releases/main/assets/brand/bhtracker-logo-256.png",
                 allowed_mentions: {parse: [], roles: [$role]} }' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/message.json"
 
-          if [ "$DRY_RUN" = true ]; then
-            jq -r '"--- to announcements, \(.content | length) characters", (del(.content) | tojson), .content' "$RUNNER_TEMP/message.json"
-            exit 0
-          fi
+          code=$(sha256sum < "$RUNNER_TEMP/message.json" | cut -c1-12)
+          jq -r '"--- to announcements, \(.content | length) characters", (del(.content) | tojson), .content' "$RUNNER_TEMP/message.json"
+          echo "--- code for this exact text: $code"
+          if [ -z "$APPROVED" ]; then echo "Only printed: nothing was posted"; exit 0; fi
+          if [ "$APPROVED" != "$code" ]; then echo "::error::The approved code is for another text: nothing was posted"; exit 1; fi
           if [ -z "$HOOK" ]; then echo "::error::DISCORD_WEBHOOK_ANNOUNCE isn't set"; exit 1; fi
           curl -fsS --retry 3 -o /dev/null -H 'Content-Type: application/json' --data-binary "@$RUNNER_TEMP/message.json" "$HOOK?wait=true"
           echo "Posted"

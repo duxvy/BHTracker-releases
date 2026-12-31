@@ -22,9 +22,10 @@ app update.
   patch notes and saves the older ones as posted; an old post that comes back in the feed is never sent. Its two secrets
   are the channels' webhooks, `DISCORD_WEBHOOK_BHNEWS` and `DISCORD_WEBHOOK_BHPATCH`; while one is missing, its posts
   wait. Run by hand, it only prints those first 5 messages unless `dry_run` is off.
-- `.github/workflows/discord-release.yml` posts each new BHTracker release in the Discord's announcements: the notes (at
-  most 1800 characters), the download link and a ping for the Update Pings role only. Its secret is
-  `DISCORD_WEBHOOK_ANNOUNCE`. Run by hand, it prints the message for a release unless `dry_run` is off.
+- `.github/workflows/discord-release.yml` posts a BHTracker release in the Discord's announcements: the notes (at most 1800
+  characters), the download link and a ping for the Update Pings role only. Its secret is `DISCORD_WEBHOOK_ANNOUNCE`. It
+  runs by hand only, never by a release: it prints the message and a code made from that text, and posts only when it's run
+  again with that code (`approved`).
 
 ## Where the content comes from
 - **News and patch notes:** Brawlhalla's official posts on Steam (the public news API, app 291550; only Blue Mammoth's own
