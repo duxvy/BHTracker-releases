@@ -16,7 +16,7 @@ You need Windows 10 or 11 (64-bit). You don't need admin rights or anything else
 > screen: which ones you use is your choice. Official tournaments ban mods, stage mods included: stage backgrounds are the
 > only kind they allow. Mods are made by their authors, not BHTracker.
 > You're responsible for making sure any mod you import follows Brawlhalla's rules and respects the rights of whoever owns
-> its art. The full disclaimer and terms come with BHTracker: **Settings → About** (and `TERMS.txt`, next to
+> its art. The full disclaimer and terms come with BHTracker: **Help → About** (and `TERMS.txt`, next to
 > BHTracker.exe).
 
 > **Had BrawlScout?** It's the same app, renamed. BrawlScout updates itself to BHTracker, so there's nothing to download
@@ -26,7 +26,7 @@ You need Windows 10 or 11 (64-bit). You don't need admin rights or anything else
 ## 1. Download
 
 Get **BHTracker-Setup.exe** from the latest release: **Releases** on this page, then **BHTracker-Setup.exe** under
-*Assets*. It's about 145 MB.
+*Assets*. It's about 106 MB.
 
 Your browser may say the file "isn't commonly downloaded". Choose **Keep** (in Edge: **…** → **Keep** → **Show more** →
 **Keep anyway**).
@@ -41,19 +41,20 @@ Double-click **BHTracker-Setup.exe**. Windows will probably show a blue box:
 That's because BHTracker is new and not signed with a paid certificate, not because anything is wrong. Click
 **More info**, then **Run anyway**.
 
-Setup takes a few seconds. It installs BHTracker for your Windows account (about 550 MB on disk) and adds it to the
+Setup takes a few seconds. It installs BHTracker for your Windows account (about 230 MB on disk) and adds it to the
 Start menu, then starts it.
 
 ## 3. First start
 
-A short setup opens:
+A short setup opens, two pages:
 
 1. **Find yourself**: type your in-game name and pick your account, so your own card is skipped and BHTracker knows
    your Elo. You can skip this.
-2. Pick your **region** and a **card style**.
-3. **Display check**: set Brawlhalla to **windowed** or **borderless** (in Brawlhalla: Settings → Display → Fullscreen
-   **off**). In true fullscreen, Windows hides the game from BHTracker.
-4. Optionally add a **desktop shortcut**, and have BHTracker **start with Windows** (it waits quietly in the tray).
+2. **Open BHTracker when Brawlhalla starts?** Say yes, and it waits quietly by the clock so the cards are always there.
+   Say no, and you open it yourself.
+
+Brawlhalla has to be **windowed** or **borderless** (in Brawlhalla: Settings → Display → Fullscreen **off**). In true
+fullscreen, Windows hides the game from BHTracker.
 
 Then play. When a match's loading screen shows up, the cards appear by themselves. **F8** scans whenever you want,
 **Esc** hides the cards, and **F9** shows every legend. You can change all of this in **Settings**.
@@ -66,7 +67,7 @@ language → Language & region → **Add a language**.
 
 BHTracker updates itself. New versions download in the background, never while Brawlhalla is in front, and install
 the next time you start BHTracker. When one is ready, BHTracker says so, and **Restart now** installs it at once.
-Your settings stay as they are. **Settings → About** shows your version and what's new.
+Your settings stay as they are. **Help → About** shows your version and what's new.
 
 ## Uninstalling
 
@@ -75,12 +76,12 @@ delete your settings too. **No** keeps them, so a reinstall picks up where you l
 
 ## Something wrong?
 
-- **No cards on the loading screen**: Brawlhalla has to be windowed or borderless, not fullscreen. Run
-  **Diagnostics** from the BHTracker window.
-- **F8 does nothing**: another app may own F8. Pick another key in **Settings**.
+- **No cards on the loading screen**: open **Help** in BHTracker and choose **Nothing showing up?**. It checks everything and
+  shows what to fix. Most often Brawlhalla is in fullscreen.
+- **F8 does nothing**: another app may own F8. Pick another key in **Settings → Keys**.
 - **Your antivirus complains**: new, unsigned apps sometimes get flagged. BHTracker reads the game window from
   screenshots; it changes the game's files only through its Backgrounds and Mods pages, when you ask it to.
-- **Anything else**: **Settings → Help → Create bug report** makes a zip to send. Your name is in it, but your
+- **Anything else**: **Help → Create bug report** makes a zip to send. Your name is in it, but your
   Brawlhalla ID isn't.
 
 BHTracker is an independent tool made by players, free and provided as is, without any warranty. It is not affiliated
